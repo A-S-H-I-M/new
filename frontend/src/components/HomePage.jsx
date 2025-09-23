@@ -12,7 +12,12 @@ import {
   Star,
   ChevronRight,
   Menu,
-  X
+  X,
+  Quote,
+  Users,
+  Award,
+  CheckCircle,
+  ArrowRight
 } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
