@@ -154,7 +154,7 @@ const HomePage = () => {
       </header>
 
       {/* Hero Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
         <div className="dark-content-container text-center z-10">
           <div className="slide-up">
             <h1 className="display-huge mb-6 max-w-4xl mx-auto">
