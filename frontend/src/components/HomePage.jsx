@@ -121,9 +121,9 @@ const HomePage = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden bg-black/95 border-t border-white/20">
-            <div className="dark-content-container py-4">
-              <nav className="flex flex-col space-y-4">
+          <div className="lg:hidden bg-black/95 border-t border-white/20 backdrop-blur-sm">
+            <div className="max-w-7xl mx-auto px-6 py-6">
+              <nav className="flex flex-col space-y-6">
                 {[
                   { id: 'home', label: 'Home' },
                   { id: 'services', label: 'Services' },
@@ -134,7 +134,9 @@ const HomePage = () => {
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className="body-medium text-left text-text-muted hover:text-brand-primary transition-colors"
+                    className={`body-medium font-medium text-left transition-colors duration-300 hover:text-brand-primary ${
+                      activeSection === item.id ? 'text-brand-primary' : 'text-text-secondary'
+                    }`}
                   >
                     {item.label}
                   </button>
