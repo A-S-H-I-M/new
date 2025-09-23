@@ -65,14 +65,18 @@ const HomePage = () => {
     <div className="dark-container">
       {/* Header */}
       <header className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-sm border-b border-white/20">
-        <div className="dark-content-container">
-          <div className="flex items-center justify-between py-4">
-            <div className="display-medium font-bold text-brand-primary">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
+            {/* Logo - Clickable to go home */}
+            <button
+              onClick={() => scrollToSection('home')}
+              className="display-medium font-bold text-brand-primary hover:text-brand-active transition-colors duration-300 cursor-pointer"
+            >
               {mockData.company.name}
-            </div>
+            </button>
             
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center space-x-8">
+            <nav className="hidden lg:flex items-center space-x-10">
               {[
                 { id: 'home', label: 'Home' },
                 { id: 'services', label: 'Services' },
@@ -83,28 +87,35 @@ const HomePage = () => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`body-medium transition-colors duration-300 hover:text-brand-primary ${
-                    activeSection === item.id ? 'text-brand-primary' : 'text-text-muted'
+                  className={`body-medium font-medium transition-colors duration-300 hover:text-brand-primary relative ${
+                    activeSection === item.id ? 'text-brand-primary' : 'text-text-secondary'
                   }`}
                 >
                   {item.label}
+                  {activeSection === item.id && (
+                    <div className="absolute -bottom-1 left-0 w-full h-0.5 bg-brand-primary"></div>
+                  )}
                 </button>
               ))}
+            </nav>
+
+            {/* CTA Button and Mobile Menu */}
+            <div className="flex items-center space-x-4">
               <Button 
                 onClick={() => scrollToSection('contact')}
-                className="btn-primary ml-4"
+                className="btn-primary hidden sm:flex"
               >
                 Get Started
               </Button>
-            </nav>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden text-white p-2"
-            >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+              
+              {/* Mobile Menu Button */}
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="lg:hidden text-white p-2 hover:text-brand-primary transition-colors"
+              >
+                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
           </div>
         </div>
 
